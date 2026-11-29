@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>rAction — Right-click file creation for macOS Finder</title>
+  <style>
+    /* hallmark: v2.0.0 · genre: modern-minimal · layout: single-screen */
+    /* critique: no header/footer per user brief; single-screen focus on download and core actions */
+    :root {
+      --bg: #131316;
+      --surface: #1b1b20;
+      --border: #2a2a32;
+      --text: #f3f2ef;
+      --muted: #a1a0ab;
+      --accent: #e05286;
+      --accent-hover: #ea6898;
+      --accent-ink: #ffffff;
+      --code-bg: #1f1f26;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+      --radius: 12px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 780px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px;
+      display: grid;
+      gap: 28px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 22px;
+      align-items: center;
+    }
+
+    .app-icon {
+      width: 76px;
+      height: 76px;
+      border-radius: 18px;
+      display: block;
+    }
+
+    .hero-copy {
+      min-width: 0;
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      overflow-wrap: break-word;
+      min-width: 0;
+    }
+
+    .lead {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 56ch;
+    }
+
+    .features {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 24px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding-block: 22px;
+    }
+
+    .features li {
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .features span {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: var(--radius);
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 140ms ease, transform 140ms ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background-color: transparent;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--muted);
+      background-color: var(--code-bg);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .install-note {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background-color: var(--code-bg);
+      color: var(--text);
+      padding: 3px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 620px) {
+      .stage {
+        padding: 26px 22px;
+      }
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .features {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn-primary, .btn-secondary {
+        transition: none;
+      }
+      .btn-primary:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <section class="hero">
+      <img class="app-icon" src="app-icon.png" alt="rAction app icon" width="76" height="76">
+      <div class="hero-copy">
+        <h1>rAction</h1>
+        <p class="lead">Native Finder extension for macOS that creates files, copies paths, and opens Terminal from the right-click menu.</p>
+      </div>
+    </section>
+
+    <ul class="features">
+      <li>
+        Create files on empty space
+        <span>TXT, Markdown, JSON, Word (DOCX A4), PowerPoint (PPTX), Excel (XLSX), and custom templates.</span>
+      </li>
+      <li>
+        Instant inline rename
+        <span>Files are created in one click and open directly in Finder rename mode without popups.</span>
+      </li>
+      <li>
+        Quick folder actions
+        <span>Copy full POSIX path to clipboard or open the current directory in Terminal.</span>
+      </li>
+      <li>
+        Clean preferences
+        <span>Toggle individual formats, switch EN/RU menu language, and set date-based name templates.</span>
+      </li>
+    </ul>
+
+    <div class="actions">
+      <a class="btn-primary" href="https://github.com/DamianDream/rAction/releases/download/v1.0.0/rAction-v1.0.0-arm64.zip">Download for macOS</a>
+      <a class="btn-secondary" href="https://github.com/DamianDream/rAction">GitHub Repository</a>
+    </div>
+
+    <p class="install-note">
+      Apple Silicon (macOS 13+). After moving to Applications, run <code>xattr -cr /Applications/rAction.app</code> once to clear Gatekeeper quarantine, then enable rAction in Finder Extensions.
+    </p>
+  </main>
+</body>
+</html>
