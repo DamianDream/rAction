@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>rAction — Right-click file creation for macOS Finder</title>
+  <meta name="description" content="rAction is a native macOS Finder extension to create files, copy paths, and open Terminal from the right-click menu.">
+  <title>rAction: Right-click file creation for macOS Finder</title>
   <style>
-    /* hallmark: v2.0.0 · genre: modern-minimal · layout: single-screen */
-    /* critique: no header/footer per user brief; single-screen focus on download and core actions */
+/* Hallmark: v2.0.0 | theme: custom | genre: modern-minimal | job: download | shape: single-screen | surface: dark */
+/* critique: no header or footer per user brief; single-screen focus on download and core actions */
     :root {
       --bg: #131316;
       --surface: #1b1b20;
       --border: #2a2a32;
       --text: #f3f2ef;
       --muted: #a1a0ab;
-      --accent: #e05286;
-      --accent-hover: #ea6898;
-      --accent-ink: #ffffff;
+      --accent: #b82e64;
+      --accent-hover: #cc3671;
+      --accent-ink: #fdf7f9;
       --code-bg: #1f1f26;
       --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
       --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
@@ -57,14 +58,14 @@
     .hero {
       display: grid;
       grid-template-columns: 76px minmax(0, 1fr);
-      gap: 22px;
+      gap: 24px;
       align-items: center;
     }
 
     .app-icon {
       width: 76px;
       height: 76px;
-      border-radius: 18px;
+      border-radius: 16px;
       display: block;
     }
 
@@ -78,6 +79,7 @@
       font-weight: 700;
       letter-spacing: -0.025em;
       line-height: 1.1;
+      text-wrap: balance;
       overflow-wrap: break-word;
       min-width: 0;
     }
@@ -92,14 +94,13 @@
 
     .features {
       margin: 0;
-      padding: 0;
+      padding: 24px 0;
       list-style: none;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px 24px;
+      gap: 16px 24px;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      padding-block: 22px;
     }
 
     .features li {
@@ -112,21 +113,21 @@
       display: block;
       font-size: 13px;
       color: var(--muted);
-      margin-top: 2px;
+      margin-top: 4px;
     }
 
     .actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
     }
 
     .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 22px;
+      padding: 12px 24px;
       border-radius: var(--radius);
       background-color: var(--accent);
       color: var(--accent-ink);
@@ -141,11 +142,15 @@
       transform: translateY(-1px);
     }
 
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
     .btn-secondary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 18px;
+      padding: 12px 20px;
       border-radius: var(--radius);
       border: 1px solid var(--border);
       background-color: transparent;
@@ -159,6 +164,10 @@
     .btn-secondary:hover {
       border-color: var(--muted);
       background-color: var(--code-bg);
+    }
+
+    .btn-secondary:active {
+      background-color: var(--border);
     }
 
     a:focus-visible {
@@ -178,20 +187,20 @@
       font-size: 12.5px;
       background-color: var(--code-bg);
       color: var(--text);
-      padding: 3px 7px;
+      padding: 4px 8px;
       border-radius: 6px;
       border: 1px solid var(--border);
     }
 
     @media (max-width: 620px) {
       .stage {
-        padding: 26px 22px;
+        padding: 24px 20px;
       }
       .hero {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
       .features {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
@@ -199,7 +208,7 @@
       .btn-primary, .btn-secondary {
         transition: none;
       }
-      .btn-primary:hover {
+      .btn-primary:hover, .btn-primary:active {
         transform: none;
       }
     }
@@ -211,7 +220,7 @@
       <img class="app-icon" src="app-icon.png" alt="rAction app icon" width="76" height="76">
       <div class="hero-copy">
         <h1>rAction</h1>
-        <p class="lead">Native Finder extension for macOS that creates files, copies paths, and opens Terminal from the right-click menu.</p>
+        <p class="lead">Create files, copy paths, and open Terminal right from Finder.</p>
       </div>
     </section>
 
