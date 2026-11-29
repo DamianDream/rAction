@@ -1,3 +1,5 @@
+<img src="Resources/AppIcon.png" alt="rAction icon" width="80" />
+
 # rAction
 
 **English** · [Русский](#русский)
